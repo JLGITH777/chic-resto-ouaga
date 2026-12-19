@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chic Resto Agro Business</title>
+  <style>
+    :root {
+      --red: #D62828;
+      --red-dark: #A61B1B;
+      --white: #FFFFFF;
+      --bg: #F7F7F8;
+      --green: #1B7A3E;
+      --green-dark: #145C2E;
+      --green-soft: #E8F5EC;
+      --text: #18181B;
+      --muted: #52525B;
+      --border: #E4E4E7;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+    }
+
+    /* Header Rouge & Blanc épuré */
+    header {
+      background: var(--red);
+      color: var(--white);
+      padding: 18px 16px 20px;
+      text-align: center;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    header p { font-size: 13px; opacity: 0.95; margin-top: 4px; }
+
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--white);
+      color: var(--red);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    main { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+    /* Bloc GPS compact */
+    .zone-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .zone-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gps {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      flex: 1 1 180px;
+    }
+
+    .btn-gps:active { background: var(--green-dark); }
+
+    select, input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .gps-status {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 700;
+      background: var(--green-soft);
+      padding: 7px 10px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    /* Onglets catégories */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    /* Grille grandes images inspirée de ta capture */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #111;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: var(--red);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
+
+    .btn-add {
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: 11px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-add:active { background: var(--green-dark); }
+
+    /* Paiements compacts */
+    .pay-box {
+      margin-top: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .pay-box h2 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pay-opt {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      background: var(--white);
+    }
+
+    .pay-opt.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .ussd-box {
+      margin-top: 10px;
+      background: #FAFAFA;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-copy {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Barre panier fixe */
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .cart-meta strong { display: block; font-size: 16px; color: var(--red); font-weight: 900; }
+    .cart-meta span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .btn-wa {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge-top">Ouaga & Loumbila • Frais</div>
+    <h1>Chic Resto Agro Business</h1>
+    <p>Grillades • Plats • Boissons</p>
+    <a class="phone-pill" href="tel:+22670180330">📞 70 18 03 30</a>
+  </header>
+
+  <main>
+    <section class="zone-box">
+      <div class="zone-row">
+        <button class="btn-gps" type="button" onclick="detectGPS()">📍 GPS Auto</button>
+      </div>
+      <select id="zoneSelect" onchange="renderCart()">
+        <option value="500" data-zone="Ouaga Centre">Ouaga Centre (500 F)</option>
+        <option value="700" data-zone="Karpala / Saaba">Karpala / Saaba (700 F)</option>
+        <option value="1000" data-zone="Loumbila">Loumbila (1 000 F)</option>
+      </select>
+      <input id="clientName" type="text" placeholder="Ton nom / quartier précis" />
+      <div id="gpsStatus" class="gps-status"></div>
+    </section>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="menuGrid"></div>
+
+    <section class="pay-box">
+      <h2>Paiement (70 18 03 30)</h2>
+      <div class="pay-grid">
+        <button class="pay-opt active" type="button" onclick="setPay('Orange Money', this)">Orange Money</button>
+        <button class="pay-opt" type="button" onclick="setPay('Wave', this)">Wave</button>
+        <button class="pay-opt" type="button" onclick="setPay('WhatsApp', this)">WhatsApp</button>
+      </div>
+      <div class="ussd-box">
+        <span id="ussdText">*144*3*70180330*0#</span>
+        <button class="btn-copy" type="button" onclick="copyPay()">Copier</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-meta">
+      <strong id="cartTotal">0 FCFA</strong>
+      <span id="cartCount">0 article • Livraison incluse</span>
+    </div>
+    <button class="btn-wa" type="button" onclick="sendWhatsApp()">Commander</button>
+  </div>
+
+  <script>
+    const PHONE = "22670180330";
+    const svgPhoto = (label, c1, c2) =>
+      "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='450'>
+          <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+            <stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/>
+          </linearGradient></defs>
+          <rect width='600' height='450' fill='url(#g)'/>
+          <circle cx='300' cy='210' r='115' fill='rgba(255,255,255,0.16)'/>
+          <text x='300' y='225' text-anchor='middle' fill='#fff' font-family='Arial,sans-serif' font-size='36' font-weight='bold'>${label}</text>
+        </svg>`
+      );
+
+    const ITEMS = [
+      { id: 1, name: "Poulet Braisé", cat: "Grillades", price: 3500, img: svgPhoto("POULET BRAISÉ", "#B71C1C", "#E53935") },
+      { id: 2, name: "Brochettes Bœuf", cat: "Grillades", price: 2000, img: svgPhoto("BROCHETTES", "#8E1919", "#D62828") },
+      { id: 3, name: "Riz Gras Poulet", cat: "Plats", price: 2500, img: svgPhoto("RIZ GRAS", "#1B7A3E", "#2E9E56") },
+      { id: 4, name: "Attiéké Poisson", cat: "Plats", price: 3000, img: svgPhoto("ATTIÉKÉ", "#145C2E", "#1B7A3E") },
+      { id: 5, name: "Bissap Frais", cat: "Boissons", price: 500, img: svgPhoto("BISSAP", "#991B1B", "#DC2626") },
+      { id: 6, name: "Jus Gingembre", cat: "Boissons", price: 700, img: svgPhoto("GINGEMBRE", "#166534", "#22C55E") }
+    ];
+
+    const CATS = ["Tout", "Grillades", "Plats", "Boissons"];
+    let activeCat = "Tout";
+    let paymentMethod = "Orange Money";
+    let gpsCoords = "";
+    const cart = {};
+
+    function renderTabs() {
+      const el = document.getElementById("tabs");
+      el.innerHTML = CATS.map(c =>
+        `<button class="tab ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const list = activeCat === "Tout" ? ITEMS : ITEMS.filter(i => i.cat === activeCat);
+      document.getElementById("menuGrid").innerHTML = list.map(i => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img src="${i.img}" alt="${i.name}" />
+            <span class="price-tag">${i.price.toLocaleString("fr-FR")} F</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${i.name}</div>
+            <button class="btn-add" onclick="addItem(${i.id})">+ Ajouter</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addItem(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+    }
+
+    function getTotals() {
+      let itemsTotal = 0, count = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = ITEMS.find(x => x.id === Number(id));
+        if (item) {
+          itemsTotal += item.price * qty;
+          count += qty;
+        }
+      }
+      const delivery = count > 0 ? Number(document.getElementById("zoneSelect").value) : 0;
+      return { itemsTotal, delivery, total: itemsTotal + delivery, count };
+    }
+
+    function setPay(method, btn) {
+      paymentMethod = method;
+      document.querySelectorAll(".pay-opt").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCart();
+    }
+
+    function renderCart() {
+      const { total, delivery, count } = getTotals();
+      document.getElementById("cartTotal").textContent = `${total.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("cartCount").textContent = count
+        ? `${count} article(s) • Liv. ${delivery} F`
+        : "0 article • Choisis un plat";
+
+      const ussdEl = document.getElementById("ussdText");
+      if (paymentMethod === "Orange Money") {
+        ussdEl.textContent = `*144*3*70180330*${total}#`;
+      } else if (paymentMethod === "Wave") {
+        ussdEl.textContent = `Wave : 70 18 03 30 (${total} F)`;
+      } else {
+        ussdEl.textContent = `WhatsApp : +226 70 18 03 30`;
+      }
+    }
+
+    function copyPay() {
+      const text = document.getElementById("ussdText").textContent;
+      navigator.clipboard?.writeText(text);
+      alert("Copié : " + text);
+    }
+
+    function detectGPS() {
+      const status = document.getElementById("gpsStatus");
+      if (!navigator.geolocation) {
+        status.style.display = "block";
+        status.textContent = "GPS indisponible, choisis ta zone.";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          gpsCoords = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+          status.style.display = "block";
+          status.textContent = `GPS OK (${gpsCoords})`;
+        },
+        () => {
+          status.style.display = "block";
+          status.textContent = "GPS refusé, choisis ta zone.";
+        }
+      );
+    }
+
+    function sendWhatsApp() {
+      const { total, delivery, count } = getTotals();
+      if (!count) return alert("Ajoute au moins un plat.");
+      const zone = document.getElementById("zoneSelect").selectedOptions[0].dataset.zone;
+      const name = document.getElementById("clientName").value.trim() || "Client";
+      const lines = Object.entries(cart).map(([id, qty]) => {
+        const it = ITEMS.find(x => x.id === Number(id));
+        return `- ${qty}x ${it.name} (${(it.price * qty).toLocaleString("fr-FR")} F)`;
+      });
+      const msg = [
+        `Bonjour Chic Resto Agro Business,`,
+        `Client : ${name}`,
+        `Zone : ${zone} (Livraison : ${delivery} F)`,
+        gpsCoords ? `GPS : ${gpsCoords}` : "",
+        `Commande :`,
+        ...lines,
+        `Total : ${total.toLocaleString("fr-FR")} FCFA`,
+        `Paiement : ${paymentMethod} (70 18 03 30)`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderTabs();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
